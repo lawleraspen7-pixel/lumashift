@@ -12,18 +12,21 @@ public partial class PresetManagerDialog : Window
 {
     private readonly MainViewModel _viewModel;
     private readonly ErrorReporter _errorReporter;
+    private readonly bool _allowLoad;
 
-    public PresetManagerDialog(MainViewModel viewModel)
+    public PresetManagerDialog(MainViewModel viewModel, bool allowLoad = false)
     {
         InitializeComponent();
         WindowAppearanceService.ApplyDarkTitleBar(this);
         _viewModel = viewModel;
         _errorReporter = new ErrorReporter(AppLogger.Instance);
+        _allowLoad = allowLoad;
         PresetListBox.ItemsSource = _viewModel.SavedPresets;
         PresetListBox.SelectedIndex = 0;
+        LoadButton.Visibility = allowLoad ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private NvidiaPreset? SelectedPreset => PresetListBox.SelectedItem as NvidiaPreset;
+    public NvidiaPreset? SelectedPreset => PresetListBox.SelectedItem as NvidiaPreset;
 
     private void RenameButton_Click(object sender, RoutedEventArgs e)
     {
@@ -137,6 +140,31 @@ public partial class PresetManagerDialog : Window
 
     private void CloseButton_Click(object sender, RoutedEventArgs e)
     {
+        DialogResult = false;
+    }
+
+    private void LoadButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (!_allowLoad)
+        {
+            DialogResult = false;
+            return;
+        }
+
+        if (SelectedPreset is null)
+        {
+            var dialog = new ErrorDialog(
+                "Choose a look first",
+                "Pick one saved display look before you load it.",
+                string.Empty)
+            {
+                Owner = this
+            };
+
+            dialog.ShowDialog();
+            return;
+        }
+
         DialogResult = true;
     }
 

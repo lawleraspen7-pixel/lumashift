@@ -7,10 +7,25 @@ namespace NvidiaQuickSwapper.Dialogs;
 
 public partial class QuickStartDialog : Window
 {
-    public QuickStartDialog()
+    public QuickStartDialog(bool isOnboardingMode)
     {
         InitializeComponent();
         WindowAppearanceService.ApplyDarkTitleBar(this);
+        if (isOnboardingMode)
+        {
+            TitleTextBlock.Text = "Before you start";
+            IntroTextBlock.Text = "LumaShift is built for quick display tuning on top of a clean baseline.";
+            DontShowAgainCheckBox.Visibility = Visibility.Visible;
+            ReopenLaterTextBlock.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            Title = "Display help";
+            TitleTextBlock.Text = "Display help";
+            IntroTextBlock.Text = "Reference notes for how LumaShift behaves and when to use its recovery tools.";
+            DontShowAgainCheckBox.Visibility = Visibility.Collapsed;
+            ReopenLaterTextBlock.Visibility = Visibility.Collapsed;
+        }
     }
 
     public bool DontShowAgain => DontShowAgainCheckBox.IsChecked == true;

@@ -1,32 +1,32 @@
 <Application x:Class="NvidiaQuickSwapper.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             StartupUri="MainWindow.xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Application.Resources>
         <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#0F1217" />
         <SolidColorBrush x:Key="WindowGlowBrush" Color="#151A20" />
         <LinearGradientBrush x:Key="SurfaceBrush" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#1C2129" Offset="0" />
-            <GradientStop Color="#181D24" Offset="0.14" />
-            <GradientStop Color="#181D24" Offset="1" />
+            <GradientStop Color="#20262F" Offset="0" />
+            <GradientStop Color="#1B2129" Offset="0.14" />
+            <GradientStop Color="#1B2129" Offset="1" />
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="SurfaceRaisedBrush" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#242B35" Offset="0" />
-            <GradientStop Color="#202630" Offset="0.14" />
-            <GradientStop Color="#202630" Offset="1" />
+            <GradientStop Color="#29313C" Offset="0" />
+            <GradientStop Color="#242C36" Offset="0.14" />
+            <GradientStop Color="#242C36" Offset="1" />
         </LinearGradientBrush>
-        <SolidColorBrush x:Key="SurfaceMutedBrush" Color="#141920" />
-        <SolidColorBrush x:Key="AccentBrush" Color="#D4973A" />
-        <SolidColorBrush x:Key="AccentStrongBrush" Color="#E0A852" />
+        <SolidColorBrush x:Key="SurfaceMutedBrush" Color="#1A212A" />
+        <SolidColorBrush x:Key="DialogSurfaceBrush" Color="#F51F2731" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#E0AB57" />
+        <SolidColorBrush x:Key="AccentStrongBrush" Color="#EDC57A" />
         <SolidColorBrush x:Key="AccentMutedBrush" Color="#6B4A1E" />
-        <SolidColorBrush x:Key="AccentSoftBrush" Color="#232A33" />
-        <SolidColorBrush x:Key="AccentGlowBrush" Color="#14F0C27A" />
+        <SolidColorBrush x:Key="AccentSoftBrush" Color="#28313B" />
+        <SolidColorBrush x:Key="AccentGlowBrush" Color="#1EDCAA65" />
         <SolidColorBrush x:Key="InkBrush" Color="#E8EAF0" />
-        <SolidColorBrush x:Key="BodyBrush" Color="#A3A9B5" />
-        <SolidColorBrush x:Key="BodyStrongBrush" Color="#CDD2DC" />
+        <SolidColorBrush x:Key="BodyBrush" Color="#ADB4C0" />
+        <SolidColorBrush x:Key="BodyStrongBrush" Color="#D7DCE5" />
         <SolidColorBrush x:Key="MutedLabelBrush" Color="#6E7686" />
-        <SolidColorBrush x:Key="LineBrush" Color="#2A313D" />
-        <SolidColorBrush x:Key="LineStrongBrush" Color="#39424F" />
+        <SolidColorBrush x:Key="LineBrush" Color="#303845" />
+        <SolidColorBrush x:Key="LineStrongBrush" Color="#465160" />
         <SolidColorBrush x:Key="DangerBrush" Color="#D97878" />
 
         <LinearGradientBrush x:Key="WindowGradientBrush"
@@ -42,6 +42,16 @@
                           ShadowDepth="0"
                           Opacity="0.34"
                           Color="#000000" />
+        <DropShadowEffect x:Key="ModalShadowEffect"
+                          BlurRadius="64"
+                          ShadowDepth="0"
+                          Opacity="0.62"
+                          Color="#000000" />
+        <DropShadowEffect x:Key="FocusRingEffect"
+                          BlurRadius="20"
+                          ShadowDepth="0"
+                          Opacity="0.4"
+                          Color="#EDC57A" />
 
         <Style TargetType="Window">
             <Setter Property="Background" Value="{StaticResource WindowGradientBrush}" />
@@ -103,6 +113,7 @@
         </Style>
 
         <Style TargetType="TextBox">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
             <Setter Property="Padding" Value="12,9" />
             <Setter Property="Margin" Value="0,4,0,0" />
             <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
@@ -125,6 +136,7 @@
                             <Trigger Property="IsKeyboardFocused" Value="True">
                                 <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
                                 <Setter TargetName="Border" Property="Background" Value="{StaticResource SurfaceBrush}" />
+                                <Setter TargetName="Border" Property="Effect" Value="{StaticResource FocusRingEffect}" />
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource LineStrongBrush}" />
@@ -136,11 +148,13 @@
         </Style>
 
         <Style TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
             <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Padding" Value="18,10" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
         </Style>
 
         <Style x:Key="PillButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
@@ -155,10 +169,10 @@
                                 SnapsToDevicePixels="True"
                                 Padding="{TemplateBinding Padding}">
                             <Border.Background>
-                                <SolidColorBrush x:Name="BorderBackgroundBrush" Color="#D4973A" />
+                                <SolidColorBrush x:Name="BorderBackgroundBrush" Color="#D9A24A" />
                             </Border.Background>
                             <Border.BorderBrush>
-                                <SolidColorBrush x:Name="BorderStrokeBrush" Color="#D4973A" />
+                                <SolidColorBrush x:Name="BorderStrokeBrush" Color="#D9A24A" />
                             </Border.BorderBrush>
                             <ContentPresenter HorizontalAlignment="Center"
                                               VerticalAlignment="Center"
@@ -171,11 +185,11 @@
                                         <Storyboard>
                                             <ColorAnimation Storyboard.TargetName="BorderBackgroundBrush"
                                                             Storyboard.TargetProperty="Color"
-                                                            To="#E0A852"
+                                                            To="#E7B361"
                                                             Duration="0:0:0.12" />
                                             <ColorAnimation Storyboard.TargetName="BorderStrokeBrush"
                                                             Storyboard.TargetProperty="Color"
-                                                            To="#F0C27A"
+                                                            To="#F2CC8C"
                                                             Duration="0:0:0.12" />
                                         </Storyboard>
                                     </BeginStoryboard>
@@ -185,11 +199,11 @@
                                         <Storyboard>
                                             <ColorAnimation Storyboard.TargetName="BorderBackgroundBrush"
                                                             Storyboard.TargetProperty="Color"
-                                                            To="#D4973A"
+                                                            To="#D9A24A"
                                                             Duration="0:0:0.12" />
                                             <ColorAnimation Storyboard.TargetName="BorderStrokeBrush"
                                                             Storyboard.TargetProperty="Color"
-                                                            To="#D4973A"
+                                                            To="#D9A24A"
                                                             Duration="0:0:0.12" />
                                         </Storyboard>
                                     </BeginStoryboard>
@@ -200,6 +214,7 @@
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
                                 <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource AccentStrongBrush}" />
+                                <Setter TargetName="Border" Property="Effect" Value="{StaticResource FocusRingEffect}" />
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="Border" Property="Opacity" Value="0.45" />
@@ -220,10 +235,10 @@
                                 SnapsToDevicePixels="True"
                                 Padding="{TemplateBinding Padding}">
                             <Border.Background>
-                                <SolidColorBrush x:Name="BorderBackgroundBrush" Color="#232A34" />
+                                <SolidColorBrush x:Name="BorderBackgroundBrush" Color="#252E39" />
                             </Border.Background>
                             <Border.BorderBrush>
-                                <SolidColorBrush x:Name="BorderStrokeBrush" Color="#2F3744" />
+                                <SolidColorBrush x:Name="BorderStrokeBrush" Color="#384353" />
                             </Border.BorderBrush>
                             <ContentPresenter HorizontalAlignment="Center"
                                               VerticalAlignment="Center"
@@ -236,11 +251,11 @@
                                         <Storyboard>
                                             <ColorAnimation Storyboard.TargetName="BorderBackgroundBrush"
                                                             Storyboard.TargetProperty="Color"
-                                                            To="#2A323E"
+                                                            To="#2D3844"
                                                             Duration="0:0:0.12" />
                                             <ColorAnimation Storyboard.TargetName="BorderStrokeBrush"
                                                             Storyboard.TargetProperty="Color"
-                                                            To="#445062"
+                                                            To="#526074"
                                                             Duration="0:0:0.12" />
                                         </Storyboard>
                                     </BeginStoryboard>
@@ -250,11 +265,11 @@
                                         <Storyboard>
                                             <ColorAnimation Storyboard.TargetName="BorderBackgroundBrush"
                                                             Storyboard.TargetProperty="Color"
-                                                            To="#232A34"
+                                                            To="#252E39"
                                                             Duration="0:0:0.12" />
                                             <ColorAnimation Storyboard.TargetName="BorderStrokeBrush"
                                                             Storyboard.TargetProperty="Color"
-                                                            To="#2F3744"
+                                                            To="#384353"
                                                             Duration="0:0:0.12" />
                                         </Storyboard>
                                     </BeginStoryboard>
@@ -265,6 +280,7 @@
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
                                 <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                <Setter TargetName="Border" Property="Effect" Value="{StaticResource FocusRingEffect}" />
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="Border" Property="Opacity" Value="0.45" />
@@ -338,14 +354,16 @@
         </Style>
 
         <Style x:Key="InfoIconButtonStyle" TargetType="Button" BasedOn="{StaticResource SecondaryPillButtonStyle}">
-            <Setter Property="Width" Value="20" />
-            <Setter Property="Height" Value="20" />
+            <Setter Property="Width" Value="16" />
+            <Setter Property="Height" Value="16" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
             <Setter Property="Padding" Value="0" />
-            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontSize" Value="9" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
-            <Setter Property="Background" Value="#1A2028" />
-            <Setter Property="BorderBrush" Value="#37404D" />
+            <Setter Property="Background" Value="#202732" />
+            <Setter Property="BorderBrush" Value="#3A4553" />
             <Setter Property="Focusable" Value="False" />
             <Setter Property="Cursor" Value="Help" />
             <Setter Property="ToolTipService.InitialShowDelay" Value="60" />
@@ -365,8 +383,8 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Border" Property="Background" Value="#1D232C" />
-                                <Setter TargetName="Border" Property="BorderBrush" Value="#39424F" />
+                                <Setter TargetName="Border" Property="Background" Value="#252D38" />
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#4B586A" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Border" Property="Opacity" Value="0.86" />
@@ -377,96 +395,42 @@
             </Setter>
         </Style>
 
-        <Style x:Key="SliderThumbStyle" TargetType="Thumb">
-            <Setter Property="Width" Value="18" />
-            <Setter Property="Height" Value="18" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Thumb">
-                        <Border x:Name="ThumbBorder"
-                                Background="#EEF1F5"
-                                BorderBrush="#CDD4DD"
-                                BorderThickness="1"
-                                CornerRadius="999" />
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="ThumbBorder" Property="Background" Value="#F6F8FB" />
-                                <Setter TargetName="ThumbBorder" Property="BorderBrush" Value="#D9DEE6" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
         <Style TargetType="Slider">
-            <Setter Property="Margin" Value="0,10,0,0" />
-            <Setter Property="Height" Value="28" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Slider">
-                        <Grid Margin="0,6,0,0">
-                            <Track x:Name="PART_Track"
-                                   IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
-                                <Track.DecreaseRepeatButton>
-                                    <RepeatButton Focusable="False" IsTabStop="False">
-                                        <RepeatButton.Template>
-                                            <ControlTemplate TargetType="RepeatButton">
-                                                <Border Height="8"
-                                                        VerticalAlignment="Center"
-                                                        CornerRadius="6,0,0,6"
-                                                        Background="{StaticResource AccentBrush}" />
-                                            </ControlTemplate>
-                                        </RepeatButton.Template>
-                                    </RepeatButton>
-                                </Track.DecreaseRepeatButton>
-                                <Track.Thumb>
-                                    <Thumb Style="{StaticResource SliderThumbStyle}" />
-                                </Track.Thumb>
-                                <Track.IncreaseRepeatButton>
-                                    <RepeatButton Focusable="False" IsTabStop="False">
-                                        <RepeatButton.Template>
-                                            <ControlTemplate TargetType="RepeatButton">
-                                                <Border Height="8"
-                                                        VerticalAlignment="Center"
-                                                        CornerRadius="0,6,6,0"
-                                                        Background="#2A313D" />
-                                            </ControlTemplate>
-                                        </RepeatButton.Template>
-                                    </RepeatButton>
-                                </Track.IncreaseRepeatButton>
-                            </Track>
-                        </Grid>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Margin" Value="0,8,0,0" />
+            <Setter Property="Height" Value="24" />
         </Style>
 
         <Style TargetType="CheckBox">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
             <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="CheckBox">
-                        <StackPanel Orientation="Horizontal">
-                            <Border x:Name="Box"
-                                    Width="18"
-                                    Height="18"
-                                    CornerRadius="5"
-                                    Background="{StaticResource SurfaceMutedBrush}"
-                                    BorderBrush="{StaticResource LineStrongBrush}"
-                                    BorderThickness="1"
-                                    VerticalAlignment="Center">
-                                <Path x:Name="Check"
-                                      Data="M 3 9 L 7 13 L 15 4"
-                                      Stroke="{StaticResource InkBrush}"
-                                      StrokeThickness="2"
-                                      StrokeStartLineCap="Round"
-                                      StrokeEndLineCap="Round"
-                                      Visibility="Collapsed" />
-                            </Border>
-                            <ContentPresenter Margin="10,0,0,0"
-                                              VerticalAlignment="Center" />
-                        </StackPanel>
+                        <Border x:Name="FocusBorder"
+                                CornerRadius="10"
+                                Padding="6,4">
+                            <StackPanel Orientation="Horizontal">
+                                <Border x:Name="Box"
+                                        Width="18"
+                                        Height="18"
+                                        CornerRadius="5"
+                                        Background="{StaticResource SurfaceMutedBrush}"
+                                        BorderBrush="{StaticResource LineStrongBrush}"
+                                        BorderThickness="1"
+                                        VerticalAlignment="Center">
+                                    <Path x:Name="Check"
+                                          Data="M 3 9 L 7 13 L 15 4"
+                                          Stroke="{StaticResource InkBrush}"
+                                          StrokeThickness="2"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          Visibility="Collapsed" />
+                                </Border>
+                                <ContentPresenter Margin="10,0,0,0"
+                                                  VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="Box" Property="Background" Value="{StaticResource BodyStrongBrush}" />
@@ -475,6 +439,11 @@
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource AccentStrongBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="FocusBorder" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                <Setter TargetName="FocusBorder" Property="BorderThickness" Value="1" />
+                                <Setter TargetName="FocusBorder" Property="Effect" Value="{StaticResource FocusRingEffect}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -565,6 +534,7 @@
         </Style>
 
         <Style TargetType="ListBoxItem">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Margin" Value="0,0,0,10" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />

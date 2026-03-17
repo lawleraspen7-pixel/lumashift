@@ -5,13 +5,14 @@
         Title="Load display look"
         Width="392"
         Height="470"
+        Background="{StaticResource WindowGradientBrush}"
         WindowStartupLocation="CenterOwner">
     <Grid Margin="16" Background="Transparent">
         <Border CornerRadius="28"
-                Background="{StaticResource SurfaceBrush}"
+                Background="{StaticResource DialogSurfaceBrush}"
                 BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="1"
-                Effect="{StaticResource PanelShadowEffect}">
+                Effect="{StaticResource ModalShadowEffect}">
             <Grid Margin="22">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />

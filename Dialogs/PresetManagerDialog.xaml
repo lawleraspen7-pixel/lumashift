@@ -2,17 +2,17 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:models="clr-namespace:NvidiaQuickSwapper.Models"
-        Title="Look Library"
-        Width="430"
+        Title="Load display look"
+        Width="472"
         Height="560"
         Background="{StaticResource WindowGradientBrush}"
         WindowStartupLocation="CenterOwner">
     <Grid Margin="16" Background="Transparent">
         <Border CornerRadius="28"
-                Background="{StaticResource SurfaceBrush}"
+                Background="{StaticResource DialogSurfaceBrush}"
                 BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="1"
-                Effect="{StaticResource PanelShadowEffect}">
+                Effect="{StaticResource ModalShadowEffect}">
             <Grid Margin="22">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -24,10 +24,10 @@
                     <TextBlock FontSize="24"
                                FontFamily="Georgia"
                                FontWeight="Bold"
-                               Text="Look library" />
+                               Text="Load display look" />
                     <TextBlock Margin="0,8,0,0"
                                Foreground="{StaticResource BodyBrush}"
-                               Text="Rename, duplicate, delete, import, or export your saved display looks." />
+                               Text="Choose a saved display look, or manage the saved looks below before you apply one." />
                 </StackPanel>
 
                 <ListBox x:Name="PresetListBox"
@@ -52,15 +52,23 @@
 
                 <StackPanel Grid.Row="2" Margin="0,20,0,0">
                     <UniformGrid Columns="2">
-                        <Button Height="42" Margin="0,0,8,8" Style="{StaticResource SecondaryPillButtonStyle}" Click="RenameButton_Click" Content="Rename" />
-                        <Button Height="42" Margin="8,0,0,8" Style="{StaticResource SecondaryPillButtonStyle}" Click="DuplicateButton_Click" Content="Duplicate" />
-                        <Button Height="42" Margin="0,0,8,8" Style="{StaticResource SecondaryPillButtonStyle}" Click="ExportButton_Click" Content="Export" />
-                        <Button Height="42" Margin="8,0,0,8" Style="{StaticResource SecondaryPillButtonStyle}" Click="ImportButton_Click" Content="Import" />
+                        <Button MinWidth="0" Height="42" Margin="0,0,8,8" Padding="16,10" Style="{StaticResource SecondaryPillButtonStyle}" Click="RenameButton_Click" Content="Rename" />
+                        <Button MinWidth="0" Height="42" Margin="8,0,0,8" Padding="16,10" Style="{StaticResource SecondaryPillButtonStyle}" Click="DuplicateButton_Click" Content="Duplicate" />
+                        <Button MinWidth="0" Height="42" Margin="0,0,8,8" Padding="16,10" Style="{StaticResource SecondaryPillButtonStyle}" Click="ExportButton_Click" Content="Export" />
+                        <Button MinWidth="0" Height="42" Margin="8,0,0,8" Padding="16,10" Style="{StaticResource SecondaryPillButtonStyle}" Click="ImportButton_Click" Content="Import" />
                     </UniformGrid>
-                    <UniformGrid Columns="2">
-                        <Button Height="42" Margin="0,0,8,0" Style="{StaticResource DangerPillButtonStyle}" Click="DeleteButton_Click" Content="Delete" />
-                        <Button Height="42" Margin="8,0,0,0" Style="{StaticResource SecondaryPillButtonStyle}" Click="CloseButton_Click" Content="Close" />
-                    </UniformGrid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" MinWidth="0" Height="42" Padding="16,10" Style="{StaticResource DangerPillButtonStyle}" Click="DeleteButton_Click" Content="Delete" />
+                        <Button Grid.Column="2" MinWidth="0" Height="42" Padding="16,10" Style="{StaticResource SecondaryPillButtonStyle}" Click="CloseButton_Click" Content="Close" />
+                        <Button x:Name="LoadButton" Grid.Column="4" MinWidth="0" Height="42" Padding="16,10" Style="{StaticResource PillButtonStyle}" Click="LoadButton_Click" Content="Load" />
+                    </Grid>
                 </StackPanel>
             </Grid>
         </Border>

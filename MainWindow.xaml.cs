@@ -3,6 +3,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Media.Effects;
 using NvidiaQuickSwapper.Dialogs;
 using NvidiaQuickSwapper.Models;
 using NvidiaQuickSwapper.Services;
@@ -21,6 +22,7 @@ public partial class MainWindow : Window
     private readonly Forms.NotifyIcon _notifyIcon;
     private readonly ErrorReporter _errorReporter;
     private HwndSource? _hwndSource;
+    private bool _startupUiHandled;
 
     public MainWindow()
     {
@@ -40,6 +42,7 @@ public partial class MainWindow : Window
         _notifyIcon.DoubleClick += (_, _) => ShowFromTray();
 
         Loaded += OnLoaded;
+        ContentRendered += OnContentRendered;
         StateChanged += OnStateChanged;
     }
 
@@ -57,14 +60,27 @@ public partial class MainWindow : Window
         _hwndSource = (HwndSource)PresentationSource.FromVisual(this)!;
         _hwndSource.AddHook(WndProc);
         RegisterConfiguredHotkeys();
+    }
+
+    private void OnContentRendered(object? sender, EventArgs e)
+    {
+        HandleStartupPresentation();
+    }
+
+    public void HandleStartupPresentation()
+    {
+        if (_startupUiHandled)
+        {
+            return;
+        }
+
+        _startupUiHandled = true;
+        MaybeShowQuickStart();
 
         if (_viewModel.StartMinimizedToTray)
         {
             HideToTray();
-            return;
         }
-
-        MaybeShowQuickStart();
     }
 
     private void OnStateChanged(object? sender, EventArgs e)
@@ -79,7 +95,21 @@ public partial class MainWindow : Window
     {
         RunSafe(() =>
         {
-            if (_viewModel.HasLoadedPreset)
+            var saveDialog = new PresetNameDialog(_viewModel.LoadedPresetName == "Unsaved" ? string.Empty : _viewModel.LoadedPresetName)
+            {
+                Owner = this
+            };
+
+            if (saveDialog.ShowDialog() != true)
+            {
+                return;
+            }
+
+            var presetName = saveDialog.PresetName;
+            var overwriteLoadedPreset = _viewModel.HasLoadedPreset &&
+                                        string.Equals(presetName, _viewModel.LoadedPresetName, StringComparison.OrdinalIgnoreCase);
+
+            if (overwriteLoadedPreset)
             {
                 var overwriteChoice = new ConfirmationDialog(
                     "Overwrite display look",
@@ -89,50 +119,18 @@ public partial class MainWindow : Window
                     Owner = this
                 };
 
-                var result = overwriteChoice.ShowDialog();
-                if (result is null)
+                if (overwriteChoice.ShowDialog() != true)
                 {
                     return;
                 }
-
-                if (result == true)
-                {
-                    var overwriteOutcome = _viewModel.SavePreset(_viewModel.LoadedPresetName, overwriteLoadedPreset: true);
-                    if (!overwriteOutcome.Success)
-                    {
-                        _errorReporter.ShowOperationFailure(this, "Could not save display look", overwriteOutcome.Message);
-                    }
-                }
-
-                return;
             }
 
-            ShowNewPresetDialog();
+            var outcome = _viewModel.SavePreset(presetName, overwriteLoadedPreset);
+            if (!outcome.Success)
+            {
+                _errorReporter.ShowOperationFailure(this, "Could not save display look", outcome.Message);
+            }
         }, "The display look could not be saved.");
-    }
-
-    private void NewPresetButton_Click(object sender, RoutedEventArgs e)
-    {
-        RunSafe(ShowNewPresetDialog, "The new display look flow could not be opened.");
-    }
-
-    private void ShowNewPresetDialog()
-    {
-        var saveDialog = new PresetNameDialog(_viewModel.LoadedPresetName == "Unsaved" ? string.Empty : _viewModel.LoadedPresetName)
-        {
-            Owner = this
-        };
-
-        if (saveDialog.ShowDialog() != true)
-        {
-            return;
-        }
-
-        var outcome = _viewModel.SavePreset(saveDialog.PresetName, overwriteLoadedPreset: false);
-        if (!outcome.Success)
-        {
-            _errorReporter.ShowOperationFailure(this, "Could not save display look", outcome.Message);
-        }
     }
 
     private async void LoadPresetButton_Click(object sender, RoutedEventArgs e)
@@ -145,7 +143,7 @@ public partial class MainWindow : Window
                 return;
             }
 
-            var picker = new PresetPickerDialog(presets)
+            var picker = new PresetManagerDialog(_viewModel, allowLoad: true)
             {
                 Owner = this
             };
@@ -228,7 +226,7 @@ public partial class MainWindow : Window
             };
 
             dialog.ShowDialog();
-        }, "The look library could not be opened.");
+        }, "Saved looks could not be opened.");
     }
 
     private void CompatibilityButton_Click(object sender, RoutedEventArgs e)
@@ -248,17 +246,32 @@ public partial class MainWindow : Window
     {
         RunSafe(() =>
         {
-            var dialog = new SettingsDialog(_viewModel.GetPreferences())
+            var dialog = new SettingsDialog(
+                _viewModel.GetPreferences(),
+                _viewModel.ShowHotkeyText,
+                _viewModel.HideHotkeyText)
             {
                 Owner = this
             };
 
-            if (dialog.ShowDialog() != true)
+            if (ShowWithModalSeparation(dialog) != true)
             {
                 return;
             }
 
             _viewModel.SetPreferences(dialog.Preferences);
+
+            if (dialog.ShowHotkeySelection is { } showHotkey)
+            {
+                _viewModel.SetShowHotkey(showHotkey.Modifiers, showHotkey.Key);
+            }
+
+            if (dialog.HideHotkeySelection is { } hideHotkey)
+            {
+                _viewModel.SetHideHotkey(hideHotkey.Modifiers, hideHotkey.Key);
+            }
+
+            RegisterConfiguredHotkeys();
         }, "Settings could not be saved.");
     }
 
@@ -423,15 +436,38 @@ public partial class MainWindow : Window
             return;
         }
 
-        var dialog = new QuickStartDialog
+        var dialog = new QuickStartDialog(isOnboardingMode: true)
         {
-            Owner = this
+            Owner = IsVisible ? this : null
         };
 
         dialog.ShowDialog();
         if (dialog.DontShowAgain)
         {
             _viewModel.MarkQuickStartReviewed();
+        }
+    }
+
+    private bool? ShowWithModalSeparation(Window dialog)
+    {
+        var originalOpacity = Opacity;
+        var originalEffect = Effect;
+
+        try
+        {
+            Opacity = 0.5;
+            Effect = new BlurEffect
+            {
+                Radius = 12,
+                RenderingBias = RenderingBias.Performance
+            };
+
+            return dialog.ShowDialog();
+        }
+        finally
+        {
+            Effect = originalEffect;
+            Opacity = originalOpacity;
         }
     }
 

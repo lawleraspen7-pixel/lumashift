@@ -2,21 +2,22 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Settings"
-        Width="392"
-        Height="378"
+        Width="396"
+        MinHeight="424"
         Background="{StaticResource WindowGradientBrush}"
         ResizeMode="NoResize"
+        SizeToContent="Height"
         WindowStartupLocation="CenterOwner">
-    <Grid Margin="16" Background="{StaticResource WindowGradientBrush}">
-        <Border CornerRadius="28"
-                Background="{StaticResource SurfaceBrush}"
+    <Grid Margin="10" Background="Transparent">
+        <Border CornerRadius="26"
+                Background="{StaticResource DialogSurfaceBrush}"
                 BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="1"
-                Effect="{StaticResource PanelShadowEffect}">
+                Effect="{StaticResource ModalShadowEffect}">
             <Grid Margin="22">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
@@ -27,7 +28,7 @@
                                Text="Settings" />
                     <TextBlock Margin="0,8,0,0"
                                Foreground="{StaticResource BodyBrush}"
-                               Text="Startup, tray, and visibility behavior." />
+                               Text="Startup and app behavior." />
                 </StackPanel>
 
                 <StackPanel Grid.Row="1" Margin="0,18,0,0">
@@ -47,11 +48,54 @@
                             CornerRadius="18">
                         <StackPanel>
                             <TextBlock FontWeight="SemiBold"
-                                       Text="Compatibility" />
+                                       Text="Hotkeys" />
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center"
+                                           Foreground="{StaticResource BodyBrush}"
+                                           Text="Show window" />
+                                <Button x:Name="ShowHotkeyButton"
+                                        Grid.Column="2"
+                                        HorizontalAlignment="Stretch"
+                                        Style="{StaticResource SecondaryPillButtonStyle}"
+                                        Click="ShowHotkeyButton_Click"
+                                        Content="Set show" />
+                            </Grid>
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center"
+                                           Foreground="{StaticResource BodyBrush}"
+                                           Text="Hide window" />
+                                <Button x:Name="HideHotkeyButton"
+                                        Grid.Column="2"
+                                        HorizontalAlignment="Stretch"
+                                        Style="{StaticResource SecondaryPillButtonStyle}"
+                                        Click="HideHotkeyButton_Click"
+                                        Content="Set hide" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="0,18,0,0"
+                            Padding="14"
+                            Background="{StaticResource SurfaceMutedBrush}"
+                            BorderBrush="{StaticResource LineBrush}"
+                            BorderThickness="1"
+                            CornerRadius="18">
+                        <StackPanel>
+                            <TextBlock FontWeight="SemiBold"
+                                       Text="Help" />
                             <TextBlock Margin="0,6,0,0"
                                        Foreground="{StaticResource BodyBrush}"
                                        TextWrapping="Wrap"
-                                       Text="Borderless fullscreen usually behaves best. Exclusive fullscreen, HDR, and other color tools can override the active look." />
+                                       Text="Open the built-in guidance and compatibility notes." />
                             <Grid Margin="0,12,0,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
@@ -59,17 +103,15 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <Button Grid.Column="0"
-                                        Height="40"
                                         HorizontalAlignment="Stretch"
                                         Style="{StaticResource SecondaryPillButtonStyle}"
                                         Click="QuickStartButton_Click"
-                                        Content="Open please read" />
+                                        Content="Display help" />
                                 <Button Grid.Column="2"
-                                        Height="40"
                                         HorizontalAlignment="Stretch"
                                         Style="{StaticResource SecondaryPillButtonStyle}"
                                         Click="CompatibilityButton_Click"
-                                        Content="Compatibility notes" />
+                                        Content="Compatibility" />
                             </Grid>
                         </StackPanel>
                     </Border>

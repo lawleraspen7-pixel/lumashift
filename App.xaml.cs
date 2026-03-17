@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Threading;
 using NvidiaQuickSwapper.Services;
 
 namespace NvidiaQuickSwapper;
@@ -14,6 +15,11 @@ public partial class App : System.Windows.Application
         TaskScheduler.UnobservedTaskException += OnTaskSchedulerUnobservedTaskException;
         _logger.Info("Application startup.");
         base.OnStartup(e);
+
+        var mainWindow = new MainWindow();
+        MainWindow = mainWindow;
+        mainWindow.Show();
+        Dispatcher.BeginInvoke(mainWindow.HandleStartupPresentation, DispatcherPriority.ContextIdle);
     }
 
     protected override void OnExit(ExitEventArgs e)
