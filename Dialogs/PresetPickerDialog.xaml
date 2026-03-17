@@ -1,0 +1,78 @@
+<Window x:Class="NvidiaQuickSwapper.Dialogs.PresetPickerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:NvidiaQuickSwapper.Models"
+        Title="Load display look"
+        Width="392"
+        Height="470"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="16" Background="Transparent">
+        <Border CornerRadius="28"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource LineBrush}"
+                BorderThickness="1"
+                Effect="{StaticResource PanelShadowEffect}">
+            <Grid Margin="22">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock FontSize="24"
+                           FontFamily="Georgia"
+                           FontWeight="Bold"
+                           Text="Load display look" />
+                <TextBlock Grid.Row="1"
+                           Margin="0,8,0,0"
+                           Foreground="{StaticResource BodyBrush}"
+                           Text="Choose a saved display look to apply immediately." />
+
+                <ListBox x:Name="PresetListBox"
+                         Grid.Row="2"
+                         Margin="0,18,0,0"
+                         BorderThickness="0"
+                         Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type models:NvidiaPreset}">
+                            <Border Margin="0,0,0,10"
+                                    Padding="15"
+                                    CornerRadius="18"
+                                    Background="{StaticResource SurfaceRaisedBrush}"
+                                    BorderBrush="{StaticResource LineBrush}"
+                                    BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock FontSize="16"
+                                               FontFamily="Georgia"
+                                               FontWeight="Bold"
+                                               Text="{Binding Name}" />
+                                    <TextBlock Margin="0,4,0,0"
+                                               Foreground="{StaticResource BodyBrush}"
+                                               Text="{Binding Subtitle}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <UniformGrid Grid.Row="3"
+                             Margin="0,20,0,0"
+                             Columns="2">
+                    <Button Width="148"
+                            Height="46"
+                            Margin="0,0,8,0"
+                            Style="{StaticResource SecondaryPillButtonStyle}"
+                            Click="CancelButton_Click"
+                            Content="Cancel" />
+                    <Button Width="148"
+                            Height="46"
+                            Margin="8,0,0,0"
+                            Style="{StaticResource PillButtonStyle}"
+                            Click="LoadButton_Click"
+                            Content="Load" />
+                </UniformGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

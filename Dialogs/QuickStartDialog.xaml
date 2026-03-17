@@ -1,0 +1,120 @@
+<Window x:Class="NvidiaQuickSwapper.Dialogs.QuickStartDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Please read"
+        Width="500"
+        Height="560"
+        MinWidth="500"
+        MinHeight="560"
+        Background="{StaticResource WindowGradientBrush}"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="16" Background="{StaticResource WindowGradientBrush}">
+        <Border CornerRadius="28"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource LineBrush}"
+                BorderThickness="1"
+                Effect="{StaticResource PanelShadowEffect}">
+            <Grid Margin="22">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel>
+                    <TextBlock FontSize="26"
+                               FontFamily="Georgia"
+                               FontWeight="Bold"
+                               Text="Please read" />
+                    <TextBlock Margin="0,8,0,0"
+                               Style="{StaticResource SectionBodyTextStyle}"
+                               Text="LumaShift is meant to be a fast modular tool for visibility tuning, not a replacement for your real monitor, Windows, or NVIDIA baseline." />
+                </StackPanel>
+
+                <Border Grid.Row="1"
+                        Margin="0,18,0,0"
+                        Padding="16"
+                        CornerRadius="20"
+                        Background="{StaticResource SurfaceMutedBrush}"
+                        BorderBrush="{StaticResource LineBrush}"
+                        BorderThickness="1">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  CanContentScroll="False">
+                        <StackPanel Margin="0,0,4,0">
+                            <TextBlock FontWeight="SemiBold"
+                                       Text="What this app is for" />
+                            <TextBlock Margin="0,6,0,0"
+                                       Style="{StaticResource SectionBodyTextStyle}"
+                                       Text="Use LumaShift as a quick layer on top of a good system baseline when you want a temporary boost for a specific game, map, or dark scene." />
+
+                            <TextBlock Margin="0,16,0,0"
+                                       FontWeight="SemiBold"
+                                       Text="What it does not do" />
+                            <TextBlock Margin="0,6,0,0"
+                                       Style="{StaticResource SectionBodyTextStyle}"
+                                       Text="LumaShift does not directly change your true monitor hardware controls or NVIDIA Control Panel settings. It applies a fast Windows-side display transform designed for quick adjustments and recovery." />
+
+                            <TextBlock Margin="0,16,0,0"
+                                       FontWeight="SemiBold"
+                                       Text="Recommended baseline" />
+                            <TextBlock Margin="0,6,0,0"
+                                       Style="{StaticResource SectionBodyTextStyle}"
+                                       Text="For the best results, restore your monitor, Windows, and NVIDIA controls back to your normal defaults first. Then let LumaShift sit on top of that clean baseline instead of fighting old tweaks." />
+
+                            <TextBlock Margin="0,16,0,0"
+                                       FontWeight="SemiBold"
+                                       Text="Calibration suggestion" />
+                            <TextBlock Margin="0,6,0,0"
+                                       Style="{StaticResource SectionBodyTextStyle}"
+                                       TextWrapping="Wrap">
+                                Before building presets, it helps to check your baseline with the 
+                                <Hyperlink NavigateUri="https://www.eizo.be/monitor-test/"
+                                           RequestNavigate="MonitorTestLink_RequestNavigate">EIZO Monitor Test</Hyperlink>.
+                            </TextBlock>
+
+                            <TextBlock Margin="0,16,0,0"
+                                       FontWeight="SemiBold"
+                                       Text="Recovery reminder" />
+                            <TextBlock Margin="0,6,0,0"
+                                       Style="{StaticResource SectionBodyTextStyle}"
+                                       Text="If something feels off, use the recovery actions in-app. Restore Windows look is meant to get you back to the startup state LumaShift captured when it opened." />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <Grid Grid.Row="2"
+                      Margin="0,20,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock VerticalAlignment="Center"
+                               Style="{StaticResource SectionBodyTextStyle}"
+                               Text="You can reopen this later from Settings." />
+
+                    <CheckBox x:Name="DontShowAgainCheckBox"
+                              Grid.Row="1"
+                              Margin="0,10,0,0"
+                              Content="Don’t show this again" />
+
+                    <Button Grid.Column="2"
+                            Grid.RowSpan="2"
+                            Width="148"
+                            Height="46"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource SecondaryPillButtonStyle}"
+                            Click="CloseButton_Click"
+                            Content="Close" />
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

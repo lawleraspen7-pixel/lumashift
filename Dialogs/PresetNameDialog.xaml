@@ -1,0 +1,54 @@
+<Window x:Class="NvidiaQuickSwapper.Dialogs.PresetNameDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Save display look"
+        Width="372"
+        Height="228"
+        Background="{StaticResource WindowGradientBrush}"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="16" Background="Transparent">
+        <Border CornerRadius="28"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource LineBrush}"
+                BorderThickness="1"
+                Effect="{StaticResource PanelShadowEffect}">
+            <Grid Margin="22">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock FontSize="24"
+                           FontFamily="Georgia"
+                           FontWeight="Bold"
+                           Text="Save display look" />
+                <TextBlock Grid.Row="1"
+                           Margin="0,8,0,0"
+                           Foreground="{StaticResource BodyBrush}"
+                           Text="Pick a short name for this display look." />
+                <TextBox x:Name="PresetNameTextBox"
+                         Grid.Row="2"
+                         Margin="0,18,0,0"
+                         Height="40"
+                         VerticalContentAlignment="Center" />
+                <UniformGrid Grid.Row="3"
+                             Margin="0,20,0,0"
+                             Columns="2">
+                    <Button Height="46"
+                            Margin="0,0,8,0"
+                            Style="{StaticResource SecondaryPillButtonStyle}"
+                            Click="CancelButton_Click"
+                            Content="Cancel" />
+                    <Button Height="46"
+                            Margin="8,0,0,0"
+                            Style="{StaticResource PillButtonStyle}"
+                            Click="SaveButton_Click"
+                            Content="Save" />
+                </UniformGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

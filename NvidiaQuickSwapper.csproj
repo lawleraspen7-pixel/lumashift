@@ -1,0 +1,53 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AppExecutableName Condition="'$(AppExecutableName)' == ''">LumaShift</AppExecutableName>
+    <AppDisplayName Condition="'$(AppDisplayName)' == ''">LumaShift</AppDisplayName>
+    <AppPublisher Condition="'$(AppPublisher)' == ''">Lawle Labs</AppPublisher>
+    <AppDescription Condition="'$(AppDescription)' == ''">Fast system-wide display scene switching for gaming and visibility adjustments.</AppDescription>
+    <AppVersion Condition="'$(AppVersion)' == ''">0.9.0</AppVersion>
+    <RuntimeIconPngPath Condition="'$(RuntimeIconPngPath)' == ''">Assets\LumaShiftMark.png</RuntimeIconPngPath>
+    <RuntimeIconIcoPath Condition="'$(RuntimeIconIcoPath)' == ''">Assets\LumaShiftMark.ico</RuntimeIconIcoPath>
+    <InstallerIconPath Condition="'$(InstallerIconPath)' == ''">Assets\Installer.ico</InstallerIconPath>
+    <AssemblyName>$(AppExecutableName)</AssemblyName>
+    <Product>$(AppDisplayName)</Product>
+    <Company>$(AppPublisher)</Company>
+    <Authors>$(AppPublisher)</Authors>
+    <Description>$(AppDescription)</Description>
+    <Version>$(AppVersion)</Version>
+    <AssemblyVersion>$(AppVersion).0</AssemblyVersion>
+    <FileVersion>$(AppVersion).0</FileVersion>
+    <ApplicationIcon>$(InstallerIconPath)</ApplicationIcon>
+    <PublishDir>$(MSBuildProjectDirectory)\release\publish\win-x64\</PublishDir>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <UseAppHost>true</UseAppHost>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\LumaShift.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\LumaShiftMark.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\LumaShift.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\LumaShiftMark.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Installer.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>
